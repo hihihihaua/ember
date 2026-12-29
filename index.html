@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111114">
+<title>Ember — статистика CS2 на FACEIT</title>
+<meta name="description" content="Незалежне розширення Chrome для аналізу матчів CS2 на FACEIT. Спробуй порівняти результати команд на різних мапах.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;color:#f8f6f3;background:radial-gradient(ellipse at 86% 24%,#43201455,transparent 45%),#101012;font:16px/1.5 system-ui,sans-serif;max-width:1250px;padding:0 5%}
+header,footer,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:24px 0;color:#bab9be;font-size:14px}
+header{border-bottom:1px solid #343338}
+strong{display:flex;align-items:center;gap:12px;font-size:24px;color:#fff;letter-spacing:-1px}
+strong svg{width:36px;height:36px}
+header span:before{content:"";display:inline-block;background:#ff783e;width:7px;height:7px;border-radius:50%;margin-right:9px}
+main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:9% 0}
+small,.tag{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}
+small{color:#ff864a}
+h1{font-size:clamp(44px,5.3vw,80px);line-height:1.03;letter-spacing:-.065em;margin:20px 0 26px}
+em{font-style:normal;color:#ff7735}
+p{color:#bdbcc1;margin:0;max-width:49ch}
+.intro p{font-size:clamp(16px,1.45vw,20px)}
+.demo{border:1px solid #413a37;border-radius:20px;padding:clamp(18px,2.4vw,36px);background:linear-gradient(150deg,#262426,#19191c 60%);box-shadow:0 24px 60px #0003}
+.tag{color:#b8b8bf;font-size:11px}
+.top{margin-bottom:24px}
+nav{display:flex;gap:5px;background:#121215;border-radius:10px;padding:5px}
+button{flex:1;cursor:pointer;color:#d6d5da;background:none;border:0;border-radius:7px;padding:11px 0;font:600 14px system-ui}
+button:hover{background:#343337}
+button[aria-pressed=true]{background:#ff793d;color:#19120f}
+button:focus-visible{outline:2px solid white}
+.row{font-weight:600;font-size:14px;gap:4px}
+.row b{font-size:clamp(30px,3.5vw,50px);letter-spacing:-.05em;line-height:1.2}
+.row b:first-child{color:#ff8c55}
+.bar{height:12px;display:flex;gap:5px;margin:12px 0 9px;transform:skewX(-15deg)}
+.bar i{background:#ff783b;border-radius:2px}
+.bar i+i{background:#c6c4ce}
+.meter{margin-top:22px}
+.demo p{font-size:14px;margin-top:24px;border-top:1px solid #ffffff1a;padding-top:17px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;border-block:1px solid #343338;padding:35px 0}
+h2{margin:8px 0;font-size:21px;letter-spacing:-.035em}
+.features p{font-size:15px}
+details{max-width:660px}
+summary{cursor:pointer;color:#f7f4f4}
+details p{margin:15px 0}
+@media(max-width:850px){main,.features{grid-template-columns:1fr;gap:32px}main{padding:48px 0}.intro p,.features p{max-width:none}h1{font-size:clamp(38px,8vw,61px)}header{padding:18px 0}footer{display:block}details{margin-top:16px}}
+</style>
+<header><strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256"><rect width="64" height="64" rx="14" fill="#ff681f"/><path fill="#151518" d="M19 14h36l-6 9H13zm-6 13h32l-6 9H7zm2 13h34l-6 9H9z"/></svg>
+ Ember</strong><span>У розробці</span></header>
+<main>
+<div class="intro">
+<small>CS2 &nbsp; / &nbsp; Розширення Chrome</small>
+<h1>Знай свою гру<br><em>до першого<br>раунду.</em></h1>
+<p>Ember додає статистику до профілів, історії матчів і кімнати матчу на FACEIT. Порівнюй команди прямо під час вибору мапи.</p>
+</div>
+<section class="demo" aria-label="Демонстрація порівняння мап">
+<div class="top"><small>Вибір мапи</small><span class="tag">Демо · умовні дані</span></div>
+<nav aria-label="Обери мапу"><button aria-pressed="true">Mirage</button><button aria-pressed="false">Inferno</button><button aria-pressed="false">Nuke</button></nav>
+<div aria-live="polite" aria-atomic="true" id="stats"></div>
+<p>Частка перемог кожної команди за 20 останніх матчів на вибраній мапі. Це історичні результати, а не прогноз.</p>
+</section>
+</main>
+<section class="features" aria-label="Можливості Ember">
+<article><small>01 / Matchroom</small><h2>Команди поруч</h2><p>Порівняй Elo та останні результати гравців, залишаючись у кімнаті матчу.</p></article>
+<article><small>02 / Профіль</small><h2>Форма гравця</h2><p>Переглянь співвідношення вбивств і смертей та частку перемог за серію ігор.</p></article>
+<article><small>03 / Історія</small><h2>Результати за мапами</h2><p>Зістав останні матчі, щоб побачити, на яких мапах ти частіше перемагаєш.</p></article>
+</section>
+<footer><span>Ember · Незалежний проєкт без офіційного зв’язку з FACEIT.</span><details><summary>Як працює демо</summary><p>На цій сторінці всі приклади вигадані. Вибір мапи змінює лише приклад у браузері. Сторінка не запитує пароль і не підключається до акаунта FACEIT. Публічної версії розширення поки немає.</p></details></footer>
+<script>
+const buttons=document.querySelectorAll('button'),wins=[[14,9],[8,12],[11,11]];
+function showMap(index){
+buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
+document.getElementById('stats').innerHTML=wins[index].map((n,i)=>
+'<div class="meter"><div class="row"><span>'+(i?'Суперники':'Твоя команда')+'</span><span>'+n+' / 20</span></div><div class="bar" aria-hidden="true">'+Array.from({length:20},(_,j)=>'<i style="flex:1;background:'+(j<n?(i?'#ceccd5':'#ff783b'):'#3b3a40')+'"></i>').join('')+'</div><div class="row"><b style="color:'+(i?'#e4e3e9':'#ff8c55')+'">'+n*5+'%</b></div></div>').join('');
+}
+buttons.forEach((button,i)=>button.onclick=()=>showMap(i));showMap(0)
+</script>
+</html>
